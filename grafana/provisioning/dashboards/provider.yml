@@ -1,0 +1,17 @@
+# ====================================================
+# Grafana Dashboard Provisioning Configuration
+# Automatic dashboard loading and organization
+# ====================================================
+
+apiVersion: 1
+
+providers:
+  - name: 'Time-Series Analytics Dashboards'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 60
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

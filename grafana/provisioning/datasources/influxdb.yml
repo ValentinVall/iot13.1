@@ -1,0 +1,71 @@
+# ====================================================
+# Grafana InfluxDB Datasource Provisioning
+# Automatic datasource configuration for Grafana
+# ====================================================
+
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB TimeSeries
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: "${INFLUXDB_DB_NAME:timeseries}"
+    isDefault: true
+    editable: true
+    
+    # InfluxDB 2.x configuration
+    jsonData:
+      version: Flux
+      organization: "${INFLUXDB_ORG:OpenHAB}"
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"
+      defaultBucket: "${INFLUXDB_BUCKET:timeseries}"
+      tlsSkipVerify: true
+      
+      # Advanced query settings
+      timeInterval: 5s
+      httpMode: GET
+      
+      # Retention and caching
+      maxSeries: 1000
+      
+    # HTTP Headers for InfluxDB authentication
+    secureJsonData:
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"
+
+  # Hourly aggregation datasource
+  - name: InfluxDB Hourly
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: "${INFLUXDB_DB_NAME:timeseries_hourly}"
+    editable: true
+    
+    jsonData:
+      version: Flux
+      organization: "${INFLUXDB_ORG:OpenHAB}"
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"
+      defaultBucket: "${INFLUXDB_BUCKET:timeseries_hourly}"
+      tlsSkipVerify: true
+      
+    secureJsonData:
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"
+
+  # Daily aggregation datasource
+  - name: InfluxDB Daily
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: "${INFLUXDB_DB_NAME:timeseries_daily}"
+    editable: true
+    
+    jsonData:
+      version: Flux
+      organization: "${INFLUXDB_ORG:OpenHAB}"
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"
+      defaultBucket: "${INFLUXDB_BUCKET:timeseries_daily}"
+      tlsSkipVerify: true
+      timeInterval: 1d
+      
+    secureJsonData:
+      token: "${INFLUXDB_TOKEN:influxDBtoken123456789}"

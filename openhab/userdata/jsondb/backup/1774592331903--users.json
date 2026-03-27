@@ -1,0 +1,23 @@
+{
+  "admin": {
+    "class": "org.openhab.core.auth.ManagedUser",
+    "value": {
+      "name": "admin",
+      "passwordHash": "prfi2Y2TVp2tjJ2O57fz79CPmFqeTW/KLmERhdxkLGnk2LWjQOfwvJS6CxLKtGNrLNuHWUc9/b6mJ+SWeFVjoQ\u003d\u003d",
+      "passwordSalt": "UDdoGz1piDo9kzULaq+hUHPPXzGBlsnqqzE3lf+G63jETlRNvQDVzAURjaR3uiEChC4bCLRhpSzreqeNV4+Y6w\u003d\u003d",
+      "roles": [
+        "administrator"
+      ],
+      "pendingToken": {
+        "authorizationCode": "c35d7febf44345ee9b23314e3aa52c9e",
+        "clientId": "http://localhost:8080",
+        "redirectUri": "http://localhost:8080",
+        "scope": "admin",
+        "codeChallenge": "iGxNDOSVlfNSVn8VgO2XbMpvfwr9EcnEAtBs94f_6Cc",
+        "codeChallengeMethod": "S256"
+      },
+      "sessions": [],
+      "apiTokens": []
+    }
+  }
+}
